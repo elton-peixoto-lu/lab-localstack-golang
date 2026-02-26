@@ -1,6 +1,6 @@
 # Lab: LocalStack + Go + API Gateway + Lambda Authorizer + Keycloak
 
-[![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go)](https://go.dev/)
+[![Go](https://img.shields.io/badge/Go-1.21%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker)](https://www.docker.com/)
 [![LocalStack](https://img.shields.io/badge/LocalStack-Free%20tier-5C2D91)](https://localstack.cloud/)
 [![Keycloak](https://img.shields.io/badge/Keycloak-OIDC%20IdP-CC0000)](https://www.keycloak.org/)
