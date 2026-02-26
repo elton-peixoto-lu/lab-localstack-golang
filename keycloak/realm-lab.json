@@ -1,0 +1,41 @@
+{
+  "realm": "lab-realm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "clients": [
+    {
+      "clientId": "lab-api-client",
+      "name": "Lab API Client",
+      "description": "Client para testes do lab LocalStack + API Gateway",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:*", "http://127.0.0.1:*"],
+      "webOrigins": ["*"],
+      "protocol": "openid-connect",
+      "attributes": {}
+    }
+  ],
+  "users": [
+    {
+      "username": "dev",
+      "enabled": true,
+      "credentials": [
+        { "type": "password", "value": "dev123", "temporary": false }
+      ],
+      "realmRoles": ["user"],
+      "clientRoles": { "realm-management": [], "account": ["view-profile", "manage-account"] }
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "user" },
+      { "name": "admin" }
+    ]
+  },
+  "defaultDefaultClientScopes": ["role_list", "profile", "email", "roles", "web-origins", "acr"]
+}

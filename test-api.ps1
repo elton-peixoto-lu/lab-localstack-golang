@@ -1,0 +1,20 @@
+# Test lab API with Keycloak token
+# Usage: .\test-api.ps1 [API_ID]
+# If API_ID is omitted, uses 7tybcww4q8
+
+$API_ID = if ($args[0]) { $args[0] } else { "7tybcww4q8" }
+
+$tokenResponse = @{
+  access_token  = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIwTDlkVEw5NkpadTZDSklBLTdwV3gwS2p6eU1rb1hsSkpEOHl6YmhUQnpzIn0.eyJleHAiOjE3NzIwNDYxNzcsImlhdCI6MTc3MjA0NTg3NywianRpIjoib25ydHJvOjc1MjcxM2YzLWI1MjAtYWMwYi0xMzVjLWZmMjczMWE2ZDNlZiIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbGFiLXJlYWxtIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImNiZmEzZDcyLTY0MzQtNDFmZC1hY2Q2LWE1MGI0MWJiZTIwOCIsInR5cCI6IkJlYXJlciIsImF6cCI6ImxhYi1hcGktY2xpZW50Iiwic2lkIjoiMGRrbWIxT0VtZTc4QVpjUjBMX19rMXlwIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIqIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJ1c2VyIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJlbWFpbCBwcm9maWxlIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsIm5hbWUiOiJ0ZXN0ZSB0ZXN0ZSIsInByZWZlcnJlZF91c2VybmFtZSI6ImRldiIsImdpdmVuX25hbWUiOiJ0ZXN0ZSIsImZhbWlseV9uYW1lIjoidGVzdGUiLCJlbWFpbCI6ImRldkBsb2NhbGhvc3QifQ.KPBjjgONqiNu-npPySzjF_lJh1SSLJEyhqahz6_nrPseQ_nRfeJ4O947UViSp5f7_Q3AlJkfGAxZ8g7emwBE-P7qIesokDql_P-40PHcpmI5DOKlSfXKxg-KY_bUXCEOethyooIPY4o8TfK06W0U4J-5sASBnALPgev4fiGrqJ-H_Uz6hs3y0jgEMTmf5NPB89JiAvecSj1uBn5t3GncWLgZJNegyrGF-vQS0KTUst7Rcf_3M3xYYdu3hCXV19qCYl7Lc72bdWhLhQKhaS91r6V908BGmTBR-_J_fA735oDLKbvEhCVijmDxj6JDyp8AGkSaOsmM7TBsdypEPGtiNA"
+  expires_in     = 300
+  refresh_token  = "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJiNzI2ZTc5MC0wNTBkLTQxNmQtOGZjZS04ZDg5M2U5YTZhYTUifQ.eyJleHAiOjE3NzIwNDY0OTYsImlhdCI6MTc3MjA0NDY5NiwianRpIjoiMGNmYTY3YjEtYWE4Yi1lMTUyLTk5MGEtZGQ0ZWQzZGY1ZTFjIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9sYWItcmVhbG0iLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjgwODAvcmVhbG1zL2xhYi1yZWFsbSIsInN1YiI6ImNiZmEzZDcyLTY0MzQtNDFmZC1hY2Q2LWE1MGI0MWJiZTIwOCIsInR5cCI6IlJlZnJlc2giLCJhenAiOiJsYWItYXBpLWNsaWVudCIsInNpZCI6InYxQm1QbjFwbk9LblVVc0dfMlh6bFhDRSIsInNjb3BlIjoiZW1haWwgcm9sZXMgYWNyIHByb2ZpbGUgYmFzaWMgd2ViLW9yaWdpbnMifQ.XiG9u4Xm0Xz9Tw83zuyXsYItzsjH3JP-CaGtWoLYfmmNBF0j0A-xt8Gw13t8IlNY5AbxnITOOwVyauHQ5igZog"
+  token_type     = "Bearer"
+  "not-before-policy" = 0
+  session_state  = "v1BmPn1pnOKnUUsG_2XzlXCE"
+  scope          = "email profile"
+}
+
+$TOKEN = $tokenResponse.access_token
+
+Write-Host "=== GET / (with token) ===" -ForegroundColor Cyan
+curl.exe -s -w "`nHTTP Status: %{http_code}`n" "http://localhost:4566/_aws/execute-api/$API_ID/dev/" -H "Authorization: Bearer $TOKEN"

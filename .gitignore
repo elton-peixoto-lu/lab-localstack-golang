@@ -1,0 +1,19 @@
+# Environment and secrets
+.env
+
+# Build artifacts
+lambda-authorizer/dist/
+lambda-authorizer/bootstrap
+*.zip
+*.exe
+
+# Go
+*.test
+*.out
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

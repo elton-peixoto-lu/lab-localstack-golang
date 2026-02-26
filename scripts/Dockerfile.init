@@ -1,0 +1,5 @@
+# Imagem para rodar init-localstack.sh: AWS CLI + zip (para criar Lambdas)
+FROM amazon/aws-cli:2.15.0
+RUN yum install -y zip && yum clean all
+COPY init-localstack.sh /scripts/init-localstack.sh
+RUN chmod +x /scripts/init-localstack.sh

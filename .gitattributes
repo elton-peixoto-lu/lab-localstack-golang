@@ -1,0 +1,2 @@
+# Scripts executados em Linux (containers) devem usar LF
+*.sh text eol=lf
